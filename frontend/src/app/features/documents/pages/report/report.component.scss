@@ -1,0 +1,331 @@
+@import 'styles.scss';
+
+.report-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-xl);
+}
+
+.loading-state {
+  text-align: center;
+  padding: var(--spacing-4xl);
+  font-size: 1.25rem;
+  color: var(--color-text-secondary);
+}
+
+.report-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.report-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.report-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.scores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.score-card {
+  padding: var(--spacing-lg);
+}
+
+.score-content {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.score-icon {
+  font-size: 2.5rem;
+}
+
+.score-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.score-label {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.score-value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.readability-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xl);
+}
+
+.readability-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.readability-label {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.readability-value {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.tone-style-stats .tone-value {
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: var(--color-text-primary);
+}
+
+.tone-notes {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  margin: var(--spacing-sm) 0 0;
+}
+
+.ai-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.ai-suggestions-hint {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.ai-suggestions-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.ai-suggestions-model {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+.ai-suggestions-error {
+  font-size: 0.875rem;
+  color: var(--color-error);
+  margin: 0;
+}
+
+.ai-suggestions-content {
+  margin: 0;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-background-secondary);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.citations-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.citation-item {
+  font-size: 0.875rem;
+  color: var(--color-text-primary);
+  padding: var(--spacing-xs) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.issues-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.issue-item {
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  border-left: 4px solid;
+  background-color: var(--color-background-secondary);
+
+  &.issue-grammar {
+    border-color: var(--color-error);
+  }
+
+  &.issue-style {
+    border-color: var(--color-warning);
+  }
+
+  &.issue-plagiarism {
+    border-color: var(--color-primary);
+  }
+}
+
+.issue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xs);
+}
+
+.issue-type {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.issue-suggestion {
+  font-size: 0.875rem;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.issue-message {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  margin: var(--spacing-xs) 0;
+}
+
+.issue-position {
+  font-size: 0.75rem;
+  color: var(--color-text-disabled);
+}
+
+.content-preview {
+  max-height: 600px;
+  overflow-y: auto;
+  background-color: var(--color-background-secondary);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+}
+
+.content-text {
+  font-family: 'Courier New', monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin: 0;
+}
+
+/* Inline editor */
+.editor-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.content-editor .content-text.segments {
+  display: block;
+}
+
+.segment-normal {
+  color: var(--color-text-primary);
+}
+
+.segment-issue {
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  padding: 0 2px;
+  background-color: rgba(239, 68, 68, 0.2);
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-underline-offset: 2px;
+
+  &.issue-grammar {
+    background-color: rgba(239, 68, 68, 0.25);
+    text-decoration-color: var(--color-error);
+  }
+
+  &.issue-style {
+    background-color: rgba(245, 158, 11, 0.25);
+    text-decoration-color: var(--color-warning);
+  }
+
+  &.issue-plagiarism {
+    background-color: rgba(14, 165, 233, 0.2);
+    text-decoration-color: var(--color-primary);
+  }
+
+  &.selected {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+}
+
+.apply-panel {
+  padding: var(--spacing-md);
+  background-color: var(--color-background-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.apply-message {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.apply-suggestion {
+  font-size: 0.875rem;
+  margin-bottom: var(--spacing-md);
+
+  .apply-label {
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-right: var(--spacing-xs);
+  }
+}
+
+.issue-item.selected {
+  box-shadow: 0 0 0 2px var(--color-primary-500);
+}
+
+.export-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+@media (max-width: 768px) {
+  .report-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+  }
+
+  .scores-grid {
+    grid-template-columns: 1fr;
+  }
+}

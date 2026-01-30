@@ -1,0 +1,53 @@
+<div class="compare-container">
+  <div class="compare-header">
+    <h1 class="compare-title">{{ 'documents.compare.title' | transloco }}</h1>
+    <app-button variant="secondary" [routerLink]="['/documents', documentId(), 'report']">
+      {{ 'documents.compare.backToReport' | transloco }}
+    </app-button>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-state">{{ 'common.loading' | transloco }}...</div>
+  } @else if (error()) {
+    <div class="error-state">{{ error() | transloco }}</div>
+  } @else if (versions().length < 2) {
+    <div class="empty-state">
+      <p>{{ 'documents.compare.needTwoVersions' | transloco }}</p>
+    </div>
+  } @else {
+    <div class="compare-selectors">
+      <div class="selector">
+        <label class="selector-label">{{ 'documents.compare.versionLeft' | transloco }}</label>
+        <select
+          class="selector-select"
+          [value]="selectedLeft()"
+          (change)="onSelectLeft(($any($event.target).value))"
+        >
+          @for (v of versions(); track v.id) {
+            <option [value]="v.id">{{ formatDate(v.created_at) }}</option>
+          }
+        </select>
+      </div>
+      <div class="selector">
+        <label class="selector-label">{{ 'documents.compare.versionRight' | transloco }}</label>
+        <select
+          class="selector-select"
+          [value]="selectedRight()"
+          (change)="onSelectRight(($any($event.target).value))"
+        >
+          @for (v of versions(); track v.id) {
+            <option [value]="v.id">{{ formatDate(v.created_at) }}</option>
+          }
+        </select>
+      </div>
+    </div>
+    <div class="compare-panels">
+      <app-card variant="elevated" class="compare-panel">
+        <pre class="compare-content">{{ leftContent() }}</pre>
+      </app-card>
+      <app-card variant="elevated" class="compare-panel">
+        <pre class="compare-content">{{ rightContent() }}</pre>
+      </app-card>
+    </div>
+  }
+</div>

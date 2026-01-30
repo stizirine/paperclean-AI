@@ -1,0 +1,80 @@
+<div class="onboarding-container">
+  <div class="onboarding-content">
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="(currentStep() / totalSteps) * 100"></div>
+    </div>
+
+    <div class="step-content">
+      @if (currentStep() === 1) {
+        <div class="step">
+          <div class="step-icon">
+            <app-icon [name]="IconName.User" [size]="80"></app-icon>
+          </div>
+          <h1 class="step-title">{{ 'onboarding.step1.title' | transloco }}</h1>
+          <p class="step-description">{{ 'onboarding.step1.description' | transloco }}</p>
+        </div>
+      }
+
+      @if (currentStep() === 2) {
+        <div class="step">
+          <div class="step-icon">
+            <app-icon [name]="IconName.Speed" [size]="80"></app-icon>
+          </div>
+          <h1 class="step-title">{{ 'onboarding.step2.title' | transloco }}</h1>
+          <p class="step-description">{{ 'onboarding.step2.description' | transloco }}</p>
+          <div class="features-list">
+            <div class="feature-item">
+              <span class="feature-icon">
+                <app-icon [name]="IconName.Document" [size]="24"></app-icon>
+              </span>
+              <span>{{ 'onboarding.step2.features.upload' | transloco }}</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">
+                <app-icon [name]="IconName.Robot" [size]="24"></app-icon>
+              </span>
+              <span>{{ 'onboarding.step2.features.analysis' | transloco }}</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">
+                <app-icon [name]="IconName.Sparkles" [size]="24"></app-icon>
+              </span>
+              <span>{{ 'onboarding.step2.features.corrections' | transloco }}</span>
+            </div>
+          </div>
+        </div>
+      }
+
+      @if (currentStep() === 3) {
+        <div class="step">
+          <div class="step-icon">
+            <app-icon [name]="IconName.Rocket" [size]="80"></app-icon>
+          </div>
+          <h1 class="step-title">{{ 'onboarding.step3.title' | transloco }}</h1>
+          <p class="step-description">{{ 'onboarding.step3.description' | transloco }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="step-actions">
+      @if (currentStep() > 1) {
+        <app-button variant="secondary" (click)="previous()">
+          {{ 'common.previous' | transloco }}
+        </app-button>
+      } @else {
+        <div></div>
+      }
+
+      <div class="actions-right">
+        <button class="skip-link" (click)="skip()">{{ 'common.skip' | transloco }}</button>
+        <app-button variant="primary" (click)="next()">
+          @if (currentStep() < totalSteps) {
+            {{ 'common.next' | transloco }}
+          } @else {
+            {{ 'common.start' | transloco }}
+          }
+        </app-button>
+      </div>
+    </div>
+  </div>
+</div>

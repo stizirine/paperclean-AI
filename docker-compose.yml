@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:15
+    container_name: paperclean_db
+    environment:
+      POSTGRES_USER: paperclean
+      POSTGRES_PASSWORD: paperclean
+      POSTGRES_DB: paperclean
+    ports:
+      - "5433:5432" # Changed from 5432:5432
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paperclean"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: paperclean_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db_data:
+  redis_data:

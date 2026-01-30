@@ -1,0 +1,5 @@
+@if (snackbar.visible() && snackbar.message()) {
+  <div class="snackbar" role="status" aria-live="polite">
+    {{ snackbar.message() }}
+  </div>
+}

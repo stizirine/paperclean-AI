@@ -1,0 +1,30 @@
+<div class="input-wrapper">
+  @if (label()) {
+    <label class="input-label">
+      {{ label() }}
+      @if (required()) {
+        <span class="required">*</span>
+      }
+    </label>
+  }
+  <div
+    class="input-container"
+    [class.focused]="focused()"
+    [class.error]="error()"
+    [class.disabled]="disabled()"
+  >
+    <input
+      [type]="type()"
+      [placeholder]="placeholder()"
+      [value]="value()"
+      [disabled]="disabled()"
+      (input)="onInput($event)"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+      class="input-field"
+    />
+  </div>
+  @if (error()) {
+    <span class="input-error">{{ error() }}</span>
+  }
+</div>

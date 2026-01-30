@@ -1,0 +1,78 @@
+<div class="dictionary-container">
+  <h1 class="dictionary-title">{{ 'account.dictionary.title' | transloco }}</h1>
+  <p class="dictionary-hint">{{ 'account.dictionary.hint' | transloco }}</p>
+
+  @if (error()) {
+    <div class="dictionary-error">{{ error() | transloco }}</div>
+  }
+
+  <app-card variant="elevated" [title]="'account.dictionary.addTerm' | transloco">
+    <div class="dictionary-form">
+      <div class="form-row">
+        <div class="form-field">
+          <label class="label">{{ 'account.dictionary.term' | transloco }}</label>
+          <input
+            type="text"
+            class="input-native"
+            [value]="newTerm()"
+            (input)="newTerm.set($any($event.target).value)"
+            [placeholder]="'account.dictionary.placeholderTerm' | transloco"
+          />
+        </div>
+        <div class="form-type">
+          <label class="label">{{ 'account.dictionary.type' | transloco }}</label>
+          <select
+            class="select"
+            [value]="newType()"
+            (change)="onTypeChange($any($event.target).value)"
+          >
+            <option value="ignore">{{ 'account.dictionary.typeIgnore' | transloco }}</option>
+            <option value="replace">{{ 'account.dictionary.typeReplace' | transloco }}</option>
+          </select>
+        </div>
+      </div>
+      @if (newType() === 'replace') {
+        <div class="form-field">
+          <label class="label">{{ 'account.dictionary.replacement' | transloco }}</label>
+          <input
+            type="text"
+            class="input-native"
+            [value]="newReplacement()"
+            (input)="newReplacement.set($any($event.target).value)"
+            [placeholder]="'account.dictionary.placeholderReplacement' | transloco"
+          />
+        </div>
+      }
+      <app-button
+        variant="primary"
+        [loading]="submitting()"
+        (click)="addTerm()"
+      >
+        {{ 'account.dictionary.add' | transloco }}
+      </app-button>
+    </div>
+  </app-card>
+
+  <app-card variant="elevated" [title]="'account.dictionary.list' | transloco">
+    @if (loading()) {
+      <div class="loading-state">{{ 'common.loading' | transloco }}...</div>
+    } @else if (terms().length === 0) {
+      <div class="empty-state">{{ 'account.dictionary.empty' | transloco }}</div>
+    } @else {
+      <ul class="terms-list">
+        @for (t of terms(); track t.id) {
+          <li class="term-item">
+            <span class="term-text">{{ t.term }}</span>
+            <span class="term-type">{{ t.type }}</span>
+            @if (t.replacement) {
+              <span class="term-replacement">→ {{ t.replacement }}</span>
+            }
+            <app-button variant="secondary" size="sm" (click)="deleteTerm(t.id)">
+              {{ 'common.delete' | transloco }}
+            </app-button>
+          </li>
+        }
+      </ul>
+    }
+  </app-card>
+</div>

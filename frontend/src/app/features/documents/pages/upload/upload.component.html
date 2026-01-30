@@ -1,0 +1,107 @@
+<div class="upload-container">
+  <div class="upload-content">
+    <h1 class="upload-title">{{ 'documents.upload.title' | transloco }}</h1>
+
+    @if (error()) {
+      <app-alert type="error" [title]="'common.error' | transloco" [dismissible]="true">
+      {{ error() | transloco }}
+      </app-alert>
+    }
+
+    <div
+      class="upload-zone"
+      [class.dragging]="dragging()"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)"
+    >
+      <div class="upload-zone-content">
+        <div class="upload-icon">
+          <app-icon [name]="IconName.Document" [size]="64"></app-icon>
+        </div>
+        <p class="upload-text">{{ 'documents.upload.dragDrop' | transloco }}</p>
+        <p class="upload-or">{{ 'documents.upload.or' | transloco }}</p>
+        <input
+          #fileInput
+          type="file"
+          class="file-input"
+          (change)="onFileSelect($event)"
+          accept=".pdf,.docx,.txt,.md"
+        />
+        <app-button
+          variant="secondary"
+          type="button"
+          (click)="openFilePicker()"
+        >
+          {{ 'documents.upload.browse' | transloco }}
+        </app-button>
+        <p class="upload-hint">{{ 'documents.upload.supportedFormats' | transloco }}</p>
+      </div>
+    </div>
+
+    @if (selectedFile()) {
+      <div class="selected-file">
+        <div class="file-info">
+          <span class="file-icon">
+            <app-icon [name]="IconName.Attachment" [size]="20"></app-icon>
+          </span>
+          <div class="file-details">
+            <span class="file-name">{{ selectedFile()!.name }}</span>
+            <span class="file-size">{{ (selectedFile()!.size / 1024 / 1024).toFixed(2) }} MB</span>
+          </div>
+        </div>
+        <app-button variant="primary" [loading]="uploading()" (click)="upload()">
+          {{ 'common.submit' | transloco }}
+        </app-button>
+      </div>
+    }
+
+    <!-- Batch upload -->
+    <div class="batch-section">
+      <h2 class="batch-title">{{ 'documents.upload.batchTitle' | transloco }}</h2>
+      <p class="batch-hint">{{ 'documents.upload.batchHint' | transloco }}</p>
+      <input
+        #batchFileInput
+        type="file"
+        class="file-input"
+        multiple
+        (change)="onBatchFileSelect($event)"
+        accept=".pdf,.docx,.txt,.md"
+      />
+      @if (batchError()) {
+        <app-alert type="error" [title]="'common.error' | transloco" [dismissible]="true">
+          {{ batchError() }}
+        </app-alert>
+      }
+      @if (selectedBatchFiles().length > 0) {
+        <div class="batch-files">
+          <span class="batch-files-count">{{ selectedBatchFiles().length }} {{ 'documents.upload.filesSelected' | transloco }}</span>
+          <app-button variant="primary" [loading]="batchLoading()" (click)="uploadBatch()">
+            {{ 'documents.upload.uploadBatch' | transloco }}
+          </app-button>
+        </div>
+      } @else {
+        <app-button variant="secondary" type="button" (click)="openBatchFilePicker()">
+          {{ 'documents.upload.batchBrowse' | transloco }}
+        </app-button>
+      }
+      @if (batchResults(); as results) {
+        <ul class="batch-results">
+          @for (item of results; track $index) {
+            <li class="batch-result-item" [class.error]="item.status === 'error'">
+              @if (item.filename) {
+                <span class="batch-filename">{{ item.filename }}</span>
+              }
+              @if (item.status === 'created' && item.document_id) {
+                <a (click)="goToReport(item.document_id)" class="batch-link">{{ 'documents.upload.viewReport' | transloco }}</a>
+              }
+              @if (item.status === 'error' && item.error) {
+                <span class="batch-error">{{ item.error }}</span>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+</div>

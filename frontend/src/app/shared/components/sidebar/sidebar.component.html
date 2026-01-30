@@ -1,0 +1,34 @@
+<aside class="sidebar" [class.open]="sidebarOpen()">
+  <nav class="sidebar-nav">
+    @for (section of navSections; track $index) {
+      @if (section.titleKey) {
+        <div class="nav-section">
+          <span class="nav-section-title">{{ section.titleKey | transloco }}</span>
+          @for (item of section.items; track item.route) {
+            @if (isItemVisible(item)) {
+              <a [routerLink]="item.route" routerLinkActive="active" class="nav-item">
+                <app-icon class="nav-icon" [name]="item.icon" [size]="18"></app-icon>
+                <span class="nav-label">{{ item.labelKey | transloco }}</span>
+                @if (item.badgeKey) {
+                  <span class="nav-badge">{{ item.badgeKey | transloco }}</span>
+                }
+              </a>
+            }
+          }
+        </div>
+      } @else {
+        @for (item of section.items; track item.route) {
+          @if (isItemVisible(item)) {
+            <a [routerLink]="item.route" routerLinkActive="active" class="nav-item">
+              <app-icon class="nav-icon" [name]="item.icon" [size]="18"></app-icon>
+              <span class="nav-label">{{ item.labelKey | transloco }}</span>
+              @if (item.badgeKey) {
+                <span class="nav-badge">{{ item.badgeKey | transloco }}</span>
+              }
+            </a>
+          }
+        }
+      }
+    }
+  </nav>
+</aside>

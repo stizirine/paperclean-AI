@@ -1,0 +1,36 @@
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# Uploads and generated data
+uploads/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+
+# IDE and tooling
+.cursor/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build and cache
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

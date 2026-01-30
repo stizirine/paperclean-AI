@@ -1,0 +1,319 @@
+{
+  "common": {
+    "appName": "PaperClean AI",
+    "badges": {
+      "new": "New"
+    },
+    "welcome": "Welcome",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "next": "Next",
+    "previous": "Previous",
+    "submit": "Submit",
+    "back": "Back",
+    "skip": "Skip",
+    "start": "Start",
+    "view": "View",
+    "toggleMenu": "Toggle menu"
+  },
+  "auth": {
+    "login": {
+      "title": "Login",
+      "subtitle": "Sign in to your {{appName}} account",
+      "email": "Email",
+      "password": "Password",
+      "forgotPassword": "Forgot password?",
+      "noAccount": "No account?",
+      "signUp": "Sign up"
+    },
+    "errors": {
+      "loginFailed": "Login failed",
+      "registerFailed": "Registration failed",
+      "forgotPasswordFailed": "Password reset request failed"
+    },
+    "register": {
+      "title": "Sign up",
+      "subtitle": "Create your {{appName}} account",
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "passwordMismatch": "Passwords do not match",
+      "hasAccount": "Already have an account?",
+      "signIn": "Sign in"
+    },
+    "forgotPassword": {
+      "title": "Forgot password",
+      "description": "Enter your email to receive a reset link",
+      "sendResetLink": "Send reset link",
+      "success": "A password reset email has been sent to your address"
+    },
+    "emailVerification": {
+      "title": "Email verification",
+      "description": "A verification email has been sent to your address",
+      "resend": "Resend email",
+      "resentSuccess": "Verification email sent again!"
+    },
+    "logout": "Logout"
+  },
+  "onboarding": {
+    "step1": {
+      "title": "Welcome to PaperClean AI",
+      "description": "Humanize your AI-generated texts in a few clicks"
+    },
+    "step2": {
+      "title": "How it works",
+      "description": "Upload your document and let our AI correct it",
+      "features": {
+        "upload": "Upload your documents",
+        "analysis": "Automatic AI analysis",
+        "corrections": "Real-time corrections"
+      }
+    },
+    "step3": {
+      "title": "Ready to start?",
+      "description": "Create your first humanized document"
+    }
+  },
+  "humanize": {
+    "rewrite": {
+      "title": "AI Rewrite",
+      "hint": "Rewrite text with OpenAI, Anthropic, or Ollama (fallback).",
+      "text": "Text",
+      "placeholder": "Paste text to rewrite...",
+      "model": "Model",
+      "modelAuto": "Auto (OpenAI → Anthropic → Ollama)",
+      "level": "Level",
+      "levelGrammar": "Grammar",
+      "levelStyle": "Style",
+      "levelProfessional": "Professional",
+      "levelAcademic": "Academic",
+      "submit": "Rewrite",
+      "result": "Result",
+      "modelUsed": "Model used",
+      "modelOpenai": "OpenAI",
+      "modelAnthropic": "Anthropic",
+      "modelOllama": "Ollama",
+      "errorUnavailable": "AI rewrite is unavailable. Configure OpenAI or Anthropic API keys, or run Ollama locally.",
+      "copy": "Copy",
+      "copied": "Copied!",
+      "copyFailed": "Copy failed"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "errors": {
+      "statsLoadFailed": "Failed to load statistics"
+    },
+    "usage": "Usage",
+    "wordsUsed": "Words used",
+    "quota": "Quota",
+    "remaining": "Remaining",
+    "recentActivity": "Recent activity",
+    "totalHumanizations": "Total humanizations",
+    "totalWords": "Total words humanized",
+    "avgTime": "Average time",
+    "noActivity": "No recent activity",
+    "chartTitle": "Usage (last 30 days)"
+  },
+  "documents": {
+    "errors": {
+      "missingId": "Missing document ID",
+      "reportLoadFailed": "Failed to load report",
+      "statusCheckFailed": "Failed to check status",
+      "analysisFailed": "Analysis failed",
+      "fileTypeUnsupported": "Unsupported file type",
+      "fileTooLarge": "File is too large (max 10MB)",
+      "fileRequired": "Please select a file",
+      "uploadFailed": "Upload failed"
+    },
+    "compare": {
+      "title": "Compare versions",
+      "backToReport": "Back to report",
+      "needTwoVersions": "At least two versions are required to compare.",
+      "versionLeft": "Left version",
+      "versionRight": "Right version"
+    },
+    "upload": {
+      "title": "Upload document",
+      "dragDrop": "Drag and drop your file here",
+      "or": "or",
+      "browse": "Browse",
+      "supportedFormats": "Supported formats: PDF, DOCX, TXT, MD",
+      "batchTitle": "Batch processing",
+      "batchHint": "Select multiple files to analyze at once.",
+      "filesSelected": "file(s) selected",
+      "uploadBatch": "Start analysis",
+      "batchBrowse": "Choose files",
+      "viewReport": "View report"
+    },
+    "analysis": {
+      "title": "Analysis in progress",
+      "progress": "Progress",
+      "extracting": "Extracting text...",
+      "analyzing": "Analyzing grammar...",
+      "checking": "Checking plagiarism...",
+      "finalizing": "Finalizing..."
+    },
+    "results": {
+      "title": "Analysis results",
+      "grammar": "Grammar",
+      "style": "Style",
+      "plagiarism": "Plagiarism",
+      "aiDetection": "AI Detection",
+      "viewDetails": "View details",
+      "export": "Export",
+      "exportTitle": "Export report",
+      "exportPdf": "Export as PDF",
+      "exportDocx": "Export as DOCX",
+      "exportCopy": "Copy text",
+      "positionLabel": "Position",
+      "issues": "Detected issues",
+      "content": "Document content",
+      "readability": "Readability",
+      "fleschReadingEase": "Flesch Reading Ease",
+      "gradeLevel": "Grade level",
+      "editContent": "Edit content",
+      "applySuggestion": "Apply",
+      "suggestionLabel": "Suggestion",
+      "applied": "Suggestion applied",
+      "toneStyle": "Tone and style",
+      "citationsTitle": "Citations",
+      "copyReportTitle": "ANALYSIS REPORT",
+      "copyDocumentLabel": "Document",
+      "copyDateLabel": "Date",
+      "copyScoresTitle": "SCORES",
+      "copyIssuesTitle": "DETECTED ISSUES",
+      "copyContentTitle": "DOCUMENT CONTENT",
+      "copyMessageLabel": "Message",
+      "copyPositionLabel": "Position",
+      "aiSuggestionsTitle": "AI suggestions",
+      "aiSuggestionsDescription": "Get high-level recommendations from the AI to improve this document (structure, style, clarity, tone...).",
+      "aiSuggestionsGenerate": "Generate AI suggestions",
+      "aiSuggestionsModelUsed": "Model used",
+      "aiSuggestionsError": "Failed to generate AI suggestions"
+    },
+    "export": {
+      "reportTitle": "Analysis report",
+      "reportTitlePdf": "Analysis Report",
+      "documentLabel": "Document",
+      "documentNoName": "Unnamed document",
+      "dateLabel": "Date",
+      "qualityScores": "Quality Scores",
+      "readabilityTitle": "Readability",
+      "fleschLabel": "Flesch Reading Ease",
+      "gradeLevelLabel": "Grade level",
+      "issuesCount": "Detected Issues",
+      "contentTitle": "Document Content",
+      "pageLabel": "Page",
+      "appName": "PaperClean AI",
+      "noMessage": "No message",
+      "typeLabel": "Type",
+      "messageLabel": "Message",
+      "suggestionLabel": "Suggestion",
+      "positionLabel": "Position",
+      "withoutName": "Unnamed"
+    }
+  },
+  "account": {
+    "errors": {
+      "profileUpdateFailed": "Failed to update profile"
+    },
+    "profile": {
+      "title": "Profile",
+      "name": "Name",
+      "email": "Email",
+      "updateSuccess": "Profile updated successfully"
+    },
+    "dictionary": {
+      "title": "Custom dictionary",
+      "hint": "Terms to ignore during analysis (type « ignore ») or to replace automatically (type « replace »).",
+      "addTerm": "Add term",
+      "term": "Term",
+      "type": "Type",
+      "typeIgnore": "Ignore",
+      "typeReplace": "Replace",
+      "replacement": "Replacement",
+      "add": "Add",
+      "list": "Saved terms",
+      "empty": "No terms.",
+      "placeholderTerm": "e.g. proper noun",
+      "placeholderReplacement": "replacement"
+    },
+    "settings": {
+      "title": "Settings",
+      "language": "Language",
+      "theme": "Theme",
+      "languages": {
+        "fr": "French",
+        "en": "English"
+      },
+      "themes": {
+        "light": "Light",
+        "dark": "Dark"
+      }
+    },
+    "billing": {
+      "title": "Billing",
+      "plan": "Plan",
+      "upgrade": "Upgrade",
+      "manage": "Manage subscription",
+      "currentPlan": "Current plan",
+      "choosePlan": "Choose this plan",
+      "monthly": "/month",
+      "wordsPerMonth": "{{count}} words/month",
+      "errors": {
+        "checkoutFailed": "Unable to start checkout",
+        "portalFailed": "Unable to open billing portal",
+        "portalCancelled": "Portal return cancelled"
+      },
+      "messages": {
+        "subscriptionUpdated": "Subscription updated",
+        "portalSuccess": "Billing portal opened"
+      },
+      "plans": {
+        "free": {
+          "name": "Free",
+          "features": {
+            "words": "{{count}} words/month",
+            "support": "Email support"
+          }
+        },
+        "pro": {
+          "name": "Pro",
+          "features": {
+            "words": "{{count}} words/month",
+            "support": "Priority support",
+            "api": "API access"
+          }
+        },
+        "premium": {
+          "name": "Premium",
+          "features": {
+            "words": "{{count}} words/month",
+            "support": "24/7 support",
+            "api": "API access",
+            "analytics": "Advanced analytics"
+          }
+        }
+      }
+    },
+    "usage": {
+      "title": "Usage statistics",
+      "thisMonth": "This month",
+      "total": "Total",
+      "wordsUsed": "Words used",
+      "monthlyQuota": "Monthly quota",
+      "remaining": "Remaining",
+      "totalHumanizations": "Total humanizations",
+      "totalWordsHumanized": "Total words humanized",
+      "averageTime": "Average time"
+    }
+  }
+}

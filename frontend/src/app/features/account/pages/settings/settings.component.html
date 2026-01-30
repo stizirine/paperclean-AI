@@ -1,0 +1,31 @@
+<div class="settings-container">
+  <h1 class="settings-title">{{ 'account.settings.title' | transloco }}</h1>
+
+  <app-card variant="elevated" [title]="'account.settings.language' | transloco">
+    <div class="settings-options">
+      @for (lang of languages; track lang.value) {
+        <button
+          class="option-button"
+          [class.active]="language() === lang.value"
+          (click)="changeLanguage(lang.value)"
+        >
+          {{ lang.labelKey | transloco }}
+        </button>
+      }
+    </div>
+  </app-card>
+
+  <app-card variant="elevated" [title]="'account.settings.theme' | transloco">
+    <div class="settings-options">
+      @for (themeOption of themes; track themeOption.value) {
+        <button
+          class="option-button"
+          [class.active]="theme() === themeOption.value"
+          (click)="changeTheme(themeOption.value)"
+        >
+          {{ themeOption.labelKey | transloco }}
+        </button>
+      }
+    </div>
+  </app-card>
+</div>

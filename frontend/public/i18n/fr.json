@@ -1,0 +1,319 @@
+{
+  "common": {
+    "appName": "PaperClean AI",
+    "badges": {
+      "new": "Nouveau"
+    },
+    "welcome": "Bienvenue",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "success": "Succès",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "close": "Fermer",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "submit": "Soumettre",
+    "back": "Retour",
+    "skip": "Passer",
+    "start": "Commencer",
+    "view": "Voir",
+    "toggleMenu": "Basculer le menu"
+  },
+  "auth": {
+    "login": {
+      "title": "Connexion",
+      "subtitle": "Connectez-vous à votre compte {{appName}}",
+      "email": "Email",
+      "password": "Mot de passe",
+      "forgotPassword": "Mot de passe oublié ?",
+      "noAccount": "Pas de compte ?",
+      "signUp": "S'inscrire"
+    },
+    "errors": {
+      "loginFailed": "Erreur de connexion",
+      "registerFailed": "Erreur lors de l'inscription",
+      "forgotPasswordFailed": "Erreur lors de la demande de réinitialisation"
+    },
+    "register": {
+      "title": "Inscription",
+      "subtitle": "Créez votre compte {{appName}}",
+      "name": "Nom",
+      "email": "Email",
+      "password": "Mot de passe",
+      "confirmPassword": "Confirmer le mot de passe",
+      "passwordMismatch": "Les mots de passe ne correspondent pas",
+      "hasAccount": "Déjà un compte ?",
+      "signIn": "Se connecter"
+    },
+    "forgotPassword": {
+      "title": "Mot de passe oublié",
+      "description": "Entrez votre email pour recevoir un lien de réinitialisation",
+      "sendResetLink": "Envoyer le lien",
+      "success": "Un email de réinitialisation a été envoyé à votre adresse"
+    },
+    "emailVerification": {
+      "title": "Vérification de l'email",
+      "description": "Un email de vérification a été envoyé à votre adresse",
+      "resend": "Renvoyer l'email",
+      "resentSuccess": "Email renvoyé avec succès !"
+    },
+    "logout": "Déconnexion"
+  },
+  "onboarding": {
+    "step1": {
+      "title": "Bienvenue sur PaperClean AI",
+      "description": "Humanisez vos textes générés par IA en quelques clics"
+    },
+    "step2": {
+      "title": "Comment ça marche",
+      "description": "Importez votre document et laissez notre IA le corriger",
+      "features": {
+        "upload": "Importez vos documents",
+        "analysis": "Analyse automatique par IA",
+        "corrections": "Corrections en temps réel"
+      }
+    },
+    "step3": {
+      "title": "Prêt à commencer ?",
+      "description": "Créez votre premier document humanisé"
+    }
+  },
+  "humanize": {
+    "rewrite": {
+      "title": "Réécriture IA",
+      "hint": "Réécrivez un texte avec OpenAI, Anthropic ou Ollama (fallback).",
+      "text": "Texte",
+      "placeholder": "Collez le texte à réécrire...",
+      "model": "Modèle",
+      "modelAuto": "Auto (OpenAI → Anthropic → Ollama)",
+      "level": "Niveau",
+      "levelGrammar": "Grammaire",
+      "levelStyle": "Style",
+      "levelProfessional": "Professionnel",
+      "levelAcademic": "Académique",
+      "submit": "Réécrire",
+      "result": "Résultat",
+      "modelUsed": "Modèle utilisé",
+      "modelOpenai": "OpenAI",
+      "modelAnthropic": "Anthropic",
+      "modelOllama": "Ollama",
+      "errorUnavailable": "Réécriture IA indisponible. Configurez les clés API OpenAI ou Anthropic, ou lancez Ollama en local.",
+      "copy": "Copier",
+      "copied": "Copié !",
+      "copyFailed": "Échec de la copie"
+    }
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "errors": {
+      "statsLoadFailed": "Erreur lors du chargement des statistiques"
+    },
+    "usage": "Utilisation",
+    "wordsUsed": "Mots utilisés",
+    "quota": "Quota",
+    "remaining": "Restant",
+    "recentActivity": "Activité récente",
+    "totalHumanizations": "Total humanisations",
+    "totalWords": "Total mots humanisés",
+    "avgTime": "Temps moyen",
+    "noActivity": "Aucune activité récente",
+    "chartTitle": "Utilisation (30 derniers jours)"
+  },
+  "documents": {
+    "errors": {
+      "missingId": "ID de document manquant",
+      "reportLoadFailed": "Erreur lors du chargement du rapport",
+      "statusCheckFailed": "Erreur lors de la vérification du statut",
+      "analysisFailed": "L'analyse a échoué",
+      "fileTypeUnsupported": "Type de fichier non supporté",
+      "fileTooLarge": "Le fichier est trop volumineux (max 10MB)",
+      "fileRequired": "Veuillez sélectionner un fichier",
+      "uploadFailed": "Erreur lors de l'upload"
+    },
+    "compare": {
+      "title": "Comparer les versions",
+      "backToReport": "Retour au rapport",
+      "needTwoVersions": "Au moins deux versions sont nécessaires pour comparer.",
+      "versionLeft": "Version gauche",
+      "versionRight": "Version droite"
+    },
+    "upload": {
+      "title": "Importer un document",
+      "dragDrop": "Glissez-déposez votre fichier ici",
+      "or": "ou",
+      "browse": "Parcourir",
+      "supportedFormats": "Formats supportés: PDF, DOCX, TXT, MD",
+      "batchTitle": "Traitement par lot",
+      "batchHint": "Sélectionnez plusieurs fichiers pour les analyser en une fois.",
+      "filesSelected": "fichier(s) sélectionné(s)",
+      "uploadBatch": "Lancer l'analyse",
+      "batchBrowse": "Choisir les fichiers",
+      "viewReport": "Voir le rapport"
+    },
+    "analysis": {
+      "title": "Analyse en cours",
+      "progress": "Progression",
+      "extracting": "Extraction du texte...",
+      "analyzing": "Analyse grammaticale...",
+      "checking": "Vérification du plagiat...",
+      "finalizing": "Finalisation..."
+    },
+    "results": {
+      "title": "Résultats de l'analyse",
+      "grammar": "Grammaire",
+      "style": "Style",
+      "plagiarism": "Plagiat",
+      "aiDetection": "Détection IA",
+      "viewDetails": "Voir les détails",
+      "export": "Exporter",
+      "exportTitle": "Exporter le rapport",
+      "exportPdf": "Exporter en PDF",
+      "exportDocx": "Exporter en DOCX",
+      "exportCopy": "Copier le texte",
+      "positionLabel": "Position",
+      "content": "Contenu du document",
+      "issues": "Problèmes détectés",
+      "readability": "Lisibilité",
+      "fleschReadingEase": "Indice Flesch",
+      "gradeLevel": "Niveau scolaire",
+      "editContent": "Éditer le contenu",
+      "applySuggestion": "Appliquer",
+      "suggestionLabel": "Suggestion",
+      "applied": "Suggestion appliquée",
+      "toneStyle": "Ton et style",
+      "citationsTitle": "Citations",
+      "copyReportTitle": "RAPPORT D'ANALYSE",
+      "copyDocumentLabel": "Document",
+      "copyDateLabel": "Date",
+      "copyScoresTitle": "SCORES",
+      "copyIssuesTitle": "PROBLÈMES DÉTECTÉS",
+      "copyContentTitle": "CONTENU DU DOCUMENT",
+      "copyMessageLabel": "Message",
+      "copyPositionLabel": "Position",
+      "aiSuggestionsTitle": "Suggestions IA",
+      "aiSuggestionsDescription": "Obtenez des recommandations globales de l’IA pour améliorer ce document (structure, style, clarté, ton…).",
+      "aiSuggestionsGenerate": "Générer des suggestions IA",
+      "aiSuggestionsModelUsed": "Modèle utilisé",
+      "aiSuggestionsError": "Échec de la génération des suggestions IA"
+    },
+    "export": {
+      "reportTitle": "Rapport d'analyse",
+      "reportTitlePdf": "Rapport d'Analyse",
+      "documentLabel": "Document",
+      "documentNoName": "Document sans nom",
+      "dateLabel": "Date",
+      "qualityScores": "Scores de Qualité",
+      "readabilityTitle": "Lisibilité",
+      "fleschLabel": "Indice Flesch",
+      "gradeLevelLabel": "Niveau scolaire",
+      "issuesCount": "Problèmes Détectés",
+      "contentTitle": "Contenu du Document",
+      "pageLabel": "Page",
+      "appName": "PaperClean AI",
+      "noMessage": "Aucun message",
+      "typeLabel": "Type",
+      "messageLabel": "Message",
+      "suggestionLabel": "Suggestion",
+      "positionLabel": "Position",
+      "withoutName": "Sans nom"
+    }
+  },
+  "account": {
+    "errors": {
+      "profileUpdateFailed": "Erreur lors de la mise à jour"
+    },
+    "profile": {
+      "title": "Profil",
+      "name": "Nom",
+      "email": "Email",
+      "updateSuccess": "Profil mis à jour avec succès"
+    },
+    "dictionary": {
+      "title": "Dictionnaire personnalisé",
+      "hint": "Termes à ignorer lors de l'analyse (type « ignorer ») ou à remplacer automatiquement (type « remplacer »).",
+      "addTerm": "Ajouter un terme",
+      "term": "Terme",
+      "type": "Type",
+      "typeIgnore": "Ignorer",
+      "typeReplace": "Remplacer",
+      "replacement": "Remplacement",
+      "add": "Ajouter",
+      "list": "Termes enregistrés",
+      "empty": "Aucun terme.",
+      "placeholderTerm": "ex: nom propre",
+      "placeholderReplacement": "remplacement"
+    },
+    "settings": {
+      "title": "Paramètres",
+      "language": "Langue",
+      "theme": "Thème",
+      "languages": {
+        "fr": "Français",
+        "en": "Anglais"
+      },
+      "themes": {
+        "light": "Clair",
+        "dark": "Sombre"
+      }
+    },
+    "billing": {
+      "title": "Facturation",
+      "plan": "Plan",
+      "upgrade": "Mettre à niveau",
+      "manage": "Gérer l'abonnement",
+      "currentPlan": "Plan actuel",
+      "choosePlan": "Choisir ce plan",
+      "monthly": "/mois",
+      "wordsPerMonth": "{{count}} mots/mois",
+      "errors": {
+        "checkoutFailed": "Impossible de démarrer le paiement",
+        "portalFailed": "Impossible d’ouvrir le portail de facturation",
+        "portalCancelled": "Retour du portail annulé"
+      },
+      "messages": {
+        "subscriptionUpdated": "Abonnement mis à jour",
+        "portalSuccess": "Portail de facturation ouvert"
+      },
+      "plans": {
+        "free": {
+          "name": "Gratuit",
+          "features": {
+            "words": "{{count}} mots/mois",
+            "support": "Support email"
+          }
+        },
+        "pro": {
+          "name": "Pro",
+          "features": {
+            "words": "{{count}} mots/mois",
+            "support": "Support prioritaire",
+            "api": "Accès API"
+          }
+        },
+        "premium": {
+          "name": "Premium",
+          "features": {
+            "words": "{{count}} mots/mois",
+            "support": "Support 24/7",
+            "api": "Accès API",
+            "analytics": "Analytics avancées"
+          }
+        }
+      }
+    },
+    "usage": {
+      "title": "Statistiques d'utilisation",
+      "thisMonth": "Ce mois-ci",
+      "total": "Total",
+      "wordsUsed": "Mots utilisés",
+      "monthlyQuota": "Quota mensuel",
+      "remaining": "Restant",
+      "totalHumanizations": "Total humanisations",
+      "totalWordsHumanized": "Total mots humanisés",
+      "averageTime": "Temps moyen"
+    }
+  }
+}

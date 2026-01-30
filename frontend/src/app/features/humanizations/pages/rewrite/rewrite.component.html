@@ -1,0 +1,56 @@
+<div class="rewrite-container">
+  <h1 class="rewrite-title">{{ 'humanize.rewrite.title' | transloco }}</h1>
+  <p class="rewrite-hint">{{ 'humanize.rewrite.hint' | transloco }}</p>
+
+  @if (error()) {
+    <div class="rewrite-error">{{ error() | transloco }}</div>
+  }
+
+  <app-card variant="elevated">
+    <div class="rewrite-form">
+      <label class="label">{{ 'humanize.rewrite.text' | transloco }}</label>
+      <textarea
+        class="textarea"
+        [value]="text()"
+        (input)="text.set($any($event.target).value)"
+        placeholder="{{ 'humanize.rewrite.placeholder' | transloco }}"
+        rows="6"
+      ></textarea>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="label">{{ 'humanize.rewrite.model' | transloco }}</label>
+          <select class="select" [value]="model()" (change)="model.set($any($event.target).value)">
+            <option value="auto">{{ 'humanize.rewrite.modelAuto' | transloco }}</option>
+            <option value="openai">{{ 'humanize.rewrite.modelOpenai' | transloco }}</option>
+            <option value="anthropic">{{ 'humanize.rewrite.modelAnthropic' | transloco }}</option>
+            <option value="ollama">{{ 'humanize.rewrite.modelOllama' | transloco }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="label">{{ 'humanize.rewrite.level' | transloco }}</label>
+            <select class="select" [value]="level()" (change)="level.set($any($event.target).value)">
+            <option value="grammaire">{{ 'humanize.rewrite.levelGrammar' | transloco }}</option>
+            <option value="style">{{ 'humanize.rewrite.levelStyle' | transloco }}</option>
+            <option value="professionnel">{{ 'humanize.rewrite.levelProfessional' | transloco }}</option>
+            <option value="academique">{{ 'humanize.rewrite.levelAcademic' | transloco }}</option>
+          </select>
+        </div>
+      </div>
+      <app-button variant="primary" [loading]="loading()" (click)="rewrite()">
+        {{ 'humanize.rewrite.submit' | transloco }}
+      </app-button>
+    </div>
+  </app-card>
+
+  @if (result(); as res) {
+    <app-card variant="elevated" [title]="'humanize.rewrite.result' | transloco">
+      <div class="result-header">
+        <p class="result-meta">{{ 'humanize.rewrite.modelUsed' | transloco }}: {{ res.model_used }} ({{ res.processing_time_ms }}ms)</p>
+        <app-button variant="secondary" size="sm" (click)="copyResult()" [disabled]="copied()">
+          {{ (copied() ? 'humanize.rewrite.copied' : 'humanize.rewrite.copy') | transloco }}
+        </app-button>
+      </div>
+      <pre class="result-text">{{ res.rewritten_text }}</pre>
+    </app-card>
+  }
+</div>

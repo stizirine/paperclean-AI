@@ -1,0 +1,16 @@
+<svg
+  class="icon"
+  [attr.width]="size()"
+  [attr.height]="size()"
+  viewBox="0 0 24 24"
+  fill="none"
+  [attr.stroke]="color()"
+  [attr.stroke-width]="strokeWidth()"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  @for (path of paths; track $index) {
+    <path [attr.d]="path"></path>
+  }
+</svg>

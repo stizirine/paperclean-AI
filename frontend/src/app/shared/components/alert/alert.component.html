@@ -1,0 +1,15 @@
+@if (!dismissed) {
+  <div [class]="'alert alert-' + type()">
+    <div class="alert-content">
+      @if (title()) {
+        <div class="alert-title">{{ title() }}</div>
+      }
+      <div class="alert-message">
+        <ng-content></ng-content>
+      </div>
+    </div>
+    @if (dismissible()) {
+      <button class="alert-close" (click)="dismiss()" [attr.aria-label]="'common.close' | transloco">×</button>
+    }
+  </div>
+}

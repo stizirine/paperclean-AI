@@ -1,0 +1,24 @@
+<header class="header">
+  <div class="header-container">
+    <div class="header-left">
+      <a routerLink="/" class="header-logo">
+        <span class="logo-text">{{ 'common.appName' | transloco }}</span>
+      </a>
+    </div>
+
+    <nav class="header-nav">
+      @if (isAuthenticated()) {
+        <button class="menu-toggle" (click)="toggleSidebar()" [attr.aria-label]="'common.toggleMenu' | transloco">
+          <app-icon [name]="IconName.Menu" [size]="20"></app-icon>
+        </button>
+        <div class="user-menu">
+          <span class="user-name">{{ user()?.name || user()?.email }}</span>
+          <button class="logout-button" (click)="logout()">{{ 'auth.logout' | transloco }}</button>
+        </div>
+      } @else {
+        <a routerLink="/auth/login" class="nav-link">{{ 'auth.login.title' | transloco }}</a>
+        <a routerLink="/auth/register" class="nav-link">{{ 'auth.register.title' | transloco }}</a>
+      }
+    </nav>
+  </div>
+</header>

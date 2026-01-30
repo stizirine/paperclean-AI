@@ -1,0 +1,32 @@
+<div class="analysis-container">
+  <div class="analysis-content">
+    <h1 class="analysis-title">{{ 'documents.analysis.title' | transloco }}</h1>
+
+    @if (error()) {
+      <app-alert type="error" [title]="'common.error' | transloco">
+      {{ error() | transloco }}
+      </app-alert>
+    } @else {
+      <div class="progress-section">
+        <div class="progress-bar-large">
+          <div class="progress-fill" [style.width.%]="progress()"></div>
+        </div>
+        <div class="progress-text">{{ progress() }}%</div>
+      </div>
+
+      <div class="steps">
+        @for (step of [1, 2, 3, 4]; track step) {
+        <div class="step" [class.active]="currentStep() >= step" [class.completed]="currentStep() > step">
+            <div class="step-number">{{ step }}</div>
+            <div class="step-content">
+              <div class="step-label">{{ getStepLabel(step) | transloco }}</div>
+            @if (currentStep() === step && status() === DocumentStatus.Processing) {
+                <div class="step-spinner"></div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

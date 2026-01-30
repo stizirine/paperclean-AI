@@ -1,0 +1,247 @@
+<div class="report-container">
+  @if (loading()) {
+    <div class="loading-state">{{ 'common.loading' | transloco }}...</div>
+  } @else if (error()) {
+    <app-alert type="error" [title]="'common.error' | transloco">
+      {{ error() | transloco }}
+    </app-alert>
+  } @else if (report()) {
+    <div class="report-content">
+      <div class="report-header">
+        <h1 class="report-title">{{ 'documents.results.title' | transloco }}</h1>
+        <div class="report-actions">
+          <app-button variant="secondary" [routerLink]="['/documents', documentId, 'compare']">
+            {{ 'documents.compare.title' | transloco }}
+          </app-button>
+          <app-button variant="primary" (click)="exportReport()">
+            {{ 'documents.results.export' | transloco }}
+          </app-button>
+        </div>
+      </div>
+
+      <!-- Scores Cards -->
+      <div class="scores-grid">
+        <app-card variant="elevated" class="score-card">
+          <div class="score-content">
+            <div class="score-icon">
+              <app-icon [name]="IconName.Text" [size]="40"></app-icon>
+            </div>
+            <div class="score-info">
+              <span class="score-label">{{ 'documents.results.grammar' | transloco }}</span>
+              <span
+                class="score-value"
+                [style.color]="getScoreColor(report()!.scores.grammar)"
+              >
+                {{ report()!.scores.grammar }}%
+              </span>
+            </div>
+          </div>
+        </app-card>
+
+        <app-card variant="elevated" class="score-card">
+          <div class="score-content">
+            <div class="score-icon">
+              <app-icon [name]="IconName.Style" [size]="40"></app-icon>
+            </div>
+            <div class="score-info">
+              <span class="score-label">{{ 'documents.results.style' | transloco }}</span>
+              <span class="score-value" [style.color]="getScoreColor(report()!.scores.style ?? 0)">
+                {{ report()!.scores.style ?? 0 }}%
+              </span>
+            </div>
+          </div>
+        </app-card>
+
+        <app-card variant="elevated" class="score-card">
+          <div class="score-content">
+            <div class="score-icon">
+              <app-icon [name]="IconName.Search" [size]="40"></app-icon>
+            </div>
+            <div class="score-info">
+              <span class="score-label">{{ 'documents.results.plagiarism' | transloco }}</span>
+              <span
+                class="score-value"
+                [style.color]="getScoreColor(100 - report()!.scores.plagiarism)"
+              >
+                {{ 100 - report()!.scores.plagiarism }}%
+              </span>
+            </div>
+          </div>
+        </app-card>
+      </div>
+
+      <!-- Tone / Style -->
+      @if (report()!.tone_style && report()!.tone_style!.tone) {
+        <app-card variant="elevated" [title]="'documents.results.toneStyle' | transloco">
+          <div class="tone-style-stats">
+            <span class="tone-value">{{ report()!.tone_style!.tone }}</span>
+            @if (report()!.tone_style!.style_notes) {
+              <p class="tone-notes">{{ report()!.tone_style!.style_notes }}</p>
+            }
+          </div>
+        </app-card>
+      }
+
+      <!-- AI Suggestions -->
+      <app-card variant="elevated" [title]="'documents.results.aiSuggestionsTitle' | transloco">
+        <div class="ai-suggestions">
+          <p class="ai-suggestions-hint">
+            {{ 'documents.results.aiSuggestionsDescription' | transloco }}
+          </p>
+          <div class="ai-suggestions-actions">
+            <app-button
+              variant="primary"
+              size="sm"
+              (click)="generateAiSuggestions()"
+              [loading]="aiSuggestionsLoading()"
+            >
+              {{ 'documents.results.aiSuggestionsGenerate' | transloco }}
+            </app-button>
+            @if (aiSuggestions()?.model_used) {
+              <span class="ai-suggestions-model">
+                {{ 'documents.results.aiSuggestionsModelUsed' | transloco }}:
+                {{ aiSuggestions()!.model_used }}
+                ({{ aiSuggestions()!.processing_time_ms }}ms)
+              </span>
+            }
+          </div>
+
+          @if (aiSuggestionsError()) {
+            <p class="ai-suggestions-error">
+              {{ aiSuggestionsError() | transloco }}
+            </p>
+          }
+
+          @if (aiSuggestions()?.suggestions) {
+            <pre class="ai-suggestions-content">
+{{ aiSuggestions()!.suggestions }}
+            </pre>
+          }
+        </div>
+      </app-card>
+
+      <!-- Citations -->
+      @if (report()!.citations && report()!.citations!.length > 0) {
+        <app-card variant="elevated" [title]="'documents.results.citationsTitle' | transloco">
+          <ul class="citations-list">
+            @for (c of report()!.citations; track c.raw) {
+              <li class="citation-item">{{ c.raw }}</li>
+            }
+          </ul>
+        </app-card>
+      }
+
+      <!-- Readability -->
+      @if (report()!.readability && (report()!.readability!.flesch_reading_ease != null || report()!.readability!.grade_level != null)) {
+        <app-card variant="elevated" [title]="'documents.results.readability' | transloco">
+          <div class="readability-stats">
+            @if (report()!.readability!.flesch_reading_ease != null) {
+              <div class="readability-item">
+                <span class="readability-label">{{ 'documents.results.fleschReadingEase' | transloco }}</span>
+                <span class="readability-value">{{ report()!.readability!.flesch_reading_ease }}</span>
+              </div>
+            }
+            @if (report()!.readability!.grade_level != null) {
+              <div class="readability-item">
+                <span class="readability-label">{{ 'documents.results.gradeLevel' | transloco }}</span>
+                <span class="readability-value">{{ report()!.readability!.grade_level }}</span>
+              </div>
+            }
+          </div>
+        </app-card>
+      }
+
+      <!-- Issues List (remaining issues; Apply from list or from editor) -->
+      @if (remainingIssues().length > 0) {
+        <app-card variant="elevated" [title]="'documents.results.issues' | transloco">
+          <div class="issues-list">
+            @for (issue of remainingIssues(); track $index) {
+              <div
+                class="issue-item"
+                [class]="'issue-' + issue.type"
+                [class.selected]="selectedIssueIndex() === $index"
+              >
+                <div class="issue-header">
+                  <span class="issue-type">{{ issue.type }}</span>
+                  @if (issue.suggestion) {
+                    <app-button
+                      variant="secondary"
+                      size="sm"
+                      (click)="applySuggestionAt($index)"
+                    >
+                      {{ 'documents.results.applySuggestion' | transloco }}
+                    </app-button>
+                  }
+                </div>
+                @if (issue.message) {
+                  <p class="issue-message">{{ issue.message }}</p>
+                }
+                <span class="issue-position">
+                  {{ 'documents.results.positionLabel' | transloco }}: {{ issue.offset }} - {{ issue.offset + issue.length }}
+                </span>
+              </div>
+            }
+          </div>
+        </app-card>
+      }
+
+      <!-- Inline editor: content with highlighted issues -->
+      <app-card variant="elevated" [title]="'documents.results.editContent' | transloco">
+        <div class="editor-wrapper">
+          <div class="content-preview content-editor">
+            <pre class="content-text segments">
+              @for (seg of segments(); track $index) {
+                @if (seg.kind === 'normal') {
+                  <span class="segment-normal">{{ seg.text }}</span>
+                } @else {
+                  <span
+                    class="segment-issue issue-{{ seg.issue.type }}"
+                    [class.selected]="selectedIssueIndex() === seg.issueIndex"
+                    (click)="selectIssue(seg.issueIndex)"
+                  >{{ seg.text }}</span>
+                }
+              }
+            </pre>
+          </div>
+          @if (selectedIssueIndex() !== null) {
+            @let issue = remainingIssues()[selectedIssueIndex()!];
+            @if (issue) {
+              <div class="apply-panel">
+                @if (issue.message) {
+                  <p class="apply-message">{{ issue.message }}</p>
+                }
+                @if (issue.suggestion) {
+                  <p class="apply-suggestion">
+                    <span class="apply-label">{{ 'documents.results.suggestionLabel' | transloco }}:</span>
+                    {{ issue.suggestion }}
+                  </p>
+                  <app-button variant="primary" size="sm" (click)="applySuggestion()">
+                    {{ 'documents.results.applySuggestion' | transloco }}
+                  </app-button>
+                }
+              </div>
+            }
+          }
+        </div>
+      </app-card>
+    </div>
+  }
+
+  <!-- Export Modal -->
+  <app-modal
+    [(open)]="exportModalOpen"
+    [title]="'documents.results.exportTitle' | transloco"
+  >
+    <div class="export-options">
+      <app-button variant="primary" size="lg" [fullWidth]="true" (click)="exportAsPdf()">
+        {{ 'documents.results.exportPdf' | transloco }}
+      </app-button>
+      <app-button variant="secondary" size="lg" [fullWidth]="true" (click)="exportAsDocx()">
+        {{ 'documents.results.exportDocx' | transloco }}
+      </app-button>
+      <app-button variant="secondary" size="lg" [fullWidth]="true" (click)="copyToClipboard()">
+        {{ 'documents.results.exportCopy' | transloco }}
+      </app-button>
+    </div>
+  </app-modal>
+</div>

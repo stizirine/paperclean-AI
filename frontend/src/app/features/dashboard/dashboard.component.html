@@ -1,0 +1,154 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1 class="dashboard-title">{{ 'dashboard.title' | transloco }}</h1>
+    <app-button variant="primary" routerLink="/documents/upload">
+      {{ 'documents.upload.title' | transloco }}
+    </app-button>
+  </div>
+
+  <!-- Usage Card -->
+  @if (subscription()) {
+    <app-card variant="elevated" class="usage-card">
+      <div class="usage-content">
+        <div class="usage-info">
+          <h3 class="usage-title">{{ 'dashboard.usage' | transloco }}</h3>
+          <div class="usage-stats">
+            <div class="stat-item">
+              <span class="stat-label">{{ 'dashboard.wordsUsed' | transloco }}</span>
+              <span class="stat-value">{{ subscription()!.wordsUsedCurrentMonth | number }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">{{ 'dashboard.quota' | transloco }}</span>
+              <span class="stat-value">{{ subscription()!.monthlyWordQuota | number }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">{{ 'dashboard.remaining' | transloco }}</span>
+              <span class="stat-value">
+                {{ subscription()!.monthlyWordQuota - subscription()!.wordsUsedCurrentMonth | number }}
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="usage-progress">
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              [style.width.%]="usagePercentage()"
+              [class.warning]="usagePercentage() > 80"
+              [class.danger]="usagePercentage() > 95"
+            ></div>
+          </div>
+          <span class="progress-text">{{ usagePercentage() }}%</span>
+        </div>
+      </div>
+    </app-card>
+  }
+
+  <!-- Stats Grid -->
+  @if (stats()) {
+    <div class="stats-grid">
+      <app-card variant="elevated" class="stat-card">
+        <div class="stat-card-content">
+            <div class="stat-icon">
+              <app-icon [name]="IconName.Dashboard" [size]="40"></app-icon>
+            </div>
+          <div class="stat-info">
+            <span class="stat-label">{{ 'dashboard.totalHumanizations' | transloco }}</span>
+            <span class="stat-value-large">{{ stats()!.total_conversions | number }}</span>
+          </div>
+        </div>
+      </app-card>
+
+      <app-card variant="elevated" class="stat-card">
+        <div class="stat-card-content">
+            <div class="stat-icon">
+              <app-icon [name]="IconName.Text" [size]="40"></app-icon>
+            </div>
+          <div class="stat-info">
+            <span class="stat-label">{{ 'dashboard.totalWords' | transloco }}</span>
+            <span class="stat-value-large">{{ stats()!.total_words | number }}</span>
+          </div>
+        </div>
+      </app-card>
+
+      <app-card variant="elevated" class="stat-card">
+        <div class="stat-card-content">
+            <div class="stat-icon">
+              <app-icon [name]="IconName.Speed" [size]="40"></app-icon>
+            </div>
+          <div class="stat-info">
+            <span class="stat-label">{{ 'dashboard.avgTime' | transloco }}</span>
+            <span class="stat-value-large">
+              {{ formatAverageTime(stats()!.average_processing_time_ms) }}
+            </span>
+          </div>
+        </div>
+      </app-card>
+    </div>
+  }
+
+  <!-- Chart: usage over last 30 days -->
+  @if (stats() && stats()!.chart_data.length > 0) {
+    <app-card variant="elevated" [title]="'dashboard.chartTitle' | transloco">
+      <div class="chart-wrapper">
+        <div class="chart-bars">
+          @for (point of stats()!.chart_data; track point.date) {
+            <div class="chart-bar-cell">
+              <div
+                class="chart-bar"
+                [style.height.%]="getChartBarHeight(point.words)"
+                [title]="point.date + ': ' + point.words"
+              ></div>
+              <span class="chart-label">{{ point.date | date:'d/M' }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </app-card>
+  }
+
+  <!-- Recent Activity -->
+  <app-card variant="elevated" [title]="'dashboard.recentActivity' | transloco">
+    @if (loading()) {
+      <div class="loading-state">{{ 'common.loading' | transloco }}...</div>
+    } @else if (humanizationsList().length === 0 && documentsList().length === 0) {
+      <div class="empty-state">
+        <p>{{ 'dashboard.noActivity' | transloco }}</p>
+        <app-button variant="primary" routerLink="/documents/upload" size="sm">
+          {{ 'documents.upload.title' | transloco }}
+        </app-button>
+      </div>
+    } @else {
+      <div class="activity-list">
+        @for (humanization of humanizationsList().slice(0, 5); track humanization.id) {
+          <div class="activity-item">
+            <div class="activity-content">
+              <p class="activity-text">{{ humanization.originalText | slice: 0:100 }}...</p>
+              <span class="activity-meta">
+                {{ humanization.wordCountOriginal }} mots • {{ humanization.createdAt | date: 'short' }}
+              </span>
+            </div>
+            <app-button variant="secondary" size="sm" [routerLink]="['/humanizations', humanization.id]">
+              {{ 'common.view' | transloco }}
+            </app-button>
+          </div>
+        }
+        @if (documentsList().length > 0) {
+          @for (document of documentsList().slice(0, 5); track document.id) {
+            <div class="activity-item">
+              <div class="activity-content">
+                <p class="activity-text">{{ document.filename }}</p>
+                <span class="activity-meta">
+                  {{ document.status }} • {{ document.createdAt | date: 'short' }}
+                </span>
+              </div>
+              <app-button variant="secondary" size="sm" [routerLink]="['/documents', document.id, 'report']">
+                {{ 'common.view' | transloco }}
+              </app-button>
+            </div>
+          }
+        }
+      </div>
+    }
+  </app-card>
+</div>

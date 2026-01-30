@@ -1,0 +1,45 @@
+<div class="profile-container">
+  <h1 class="profile-title">{{ 'account.profile.title' | transloco }}</h1>
+
+  @if (success()) {
+    <app-alert type="success" [title]="'common.success' | transloco" [dismissible]="true">
+      {{ 'account.profile.updateSuccess' | transloco }}
+    </app-alert>
+  }
+
+  @if (error()) {
+    <app-alert type="error" [title]="'common.error' | transloco" [dismissible]="true">
+      {{ error() | transloco }}
+    </app-alert>
+  }
+
+  <app-card variant="elevated">
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="profile-form">
+      <app-input
+        formControlName="name"
+        type="text"
+        [label]="'account.profile.name' | transloco"
+        [placeholder]="'account.profile.name' | transloco"
+      />
+
+      <app-input
+        formControlName="email"
+        type="email"
+        [label]="'account.profile.email' | transloco"
+        [placeholder]="'account.profile.email' | transloco"
+        [disabled]="true"
+      />
+
+      <div class="form-actions">
+        <app-button
+          type="submit"
+          variant="primary"
+          [loading]="loading()"
+          [disabled]="profileForm.invalid || profileForm.pristine"
+        >
+          {{ 'common.save' | transloco }}
+        </app-button>
+      </div>
+    </form>
+  </app-card>
+</div>

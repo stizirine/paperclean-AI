@@ -1,0 +1,15 @@
+@if (open()) {
+  <div class="modal-backdrop" (click)="onBackdropClick($event)">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+      @if (title()) {
+        <h2 class="modal-title">{{ title() }}</h2>
+        }
+        <button class="modal-close" (click)="onClose()" [attr.aria-label]="'common.close' | transloco">×</button>
+      </div>
+      <div class="modal-content">
+        <ng-content></ng-content>
+      </div>
+    </div>
+  </div>
+}

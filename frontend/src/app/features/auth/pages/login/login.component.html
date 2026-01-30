@@ -1,0 +1,56 @@
+<div class="login-container">
+  <div class="login-card">
+    <h1 class="login-title">{{ 'auth.login.title' | transloco }}</h1>
+    <p class="login-subtitle">
+      {{ 'auth.login.subtitle' | transloco:{ appName: ('common.appName' | transloco) } }}
+    </p>
+
+    @if (error()) {
+      <app-alert type="error" [title]="'common.error' | transloco" [dismissible]="true">
+        {{ error() }}
+      </app-alert>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <app-input
+        formControlName="email"
+        type="email"
+        [label]="'auth.login.email' | transloco"
+        [placeholder]="'auth.login.email' | transloco"
+        [required]="true"
+      />
+
+      <app-input
+        formControlName="password"
+        type="password"
+        [label]="'auth.login.password' | transloco"
+        [placeholder]="'auth.login.password' | transloco"
+        [required]="true"
+      />
+
+      <div class="form-footer">
+        <a routerLink="/auth/forgot-password" class="forgot-link">
+          {{ 'auth.login.forgotPassword' | transloco }}
+        </a>
+      </div>
+
+      <app-button
+        type="submit"
+        variant="primary"
+        size="lg"
+        [fullWidth]="true"
+        [loading]="loading()"
+        [disabled]="loginForm.invalid"
+      >
+        {{ 'auth.login.title' | transloco }}
+      </app-button>
+    </form>
+
+    <div class="login-footer">
+      <span>{{ 'auth.login.noAccount' | transloco }}</span>
+      <a routerLink="/auth/register" class="link-primary">
+        {{ 'auth.login.signUp' | transloco }}
+      </a>
+    </div>
+  </div>
+</div>

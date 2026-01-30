@@ -1,0 +1,31 @@
+<div class="verify-email-container">
+  <div class="verify-email-card">
+  <div class="verify-email-icon">
+    <app-icon [name]="IconName.Mail" [size]="64"></app-icon>
+  </div>
+    <h1 class="verify-email-title">{{ 'auth.emailVerification.title' | transloco }}</h1>
+    <p class="verify-email-description">{{ 'auth.emailVerification.description' | transloco }}</p>
+
+    @if (resent()) {
+      <app-alert type="success" [title]="'common.success' | transloco">
+        {{ 'auth.emailVerification.resentSuccess' | transloco }}
+      </app-alert>
+    }
+
+    <app-button
+      variant="secondary"
+      size="lg"
+      [fullWidth]="true"
+      [loading]="resending()"
+      (click)="resendEmail()"
+    >
+      {{ 'auth.emailVerification.resend' | transloco }}
+    </app-button>
+
+    <div class="verify-email-footer">
+      <a routerLink="/auth/login" class="link-primary">
+        {{ 'common.back' | transloco }}
+      </a>
+    </div>
+  </div>
+</div>

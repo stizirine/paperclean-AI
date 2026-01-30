@@ -1,0 +1,66 @@
+<div class="register-container">
+  <div class="register-card">
+    <h1 class="register-title">{{ 'auth.register.title' | transloco }}</h1>
+    <p class="register-subtitle">
+      {{ 'auth.register.subtitle' | transloco:{ appName: ('common.appName' | transloco) } }}
+    </p>
+
+    @if (error()) {
+      <app-alert type="error" [title]="'common.error' | transloco" [dismissible]="true">
+        {{ error() }}
+      </app-alert>
+    }
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+      <app-input
+        formControlName="name"
+        type="text"
+        [label]="'auth.register.name' | transloco"
+        [placeholder]="'auth.register.name' | transloco"
+      />
+
+      <app-input
+        formControlName="email"
+        type="email"
+        [label]="'auth.register.email' | transloco"
+        [placeholder]="'auth.register.email' | transloco"
+        [required]="true"
+      />
+
+      <app-input
+        formControlName="password"
+        type="password"
+        [label]="'auth.register.password' | transloco"
+        [placeholder]="'auth.register.password' | transloco"
+        [required]="true"
+      />
+
+      <app-input
+        formControlName="confirmPassword"
+        type="password"
+        [label]="'auth.register.confirmPassword' | transloco"
+        [placeholder]="'auth.register.confirmPassword' | transloco"
+        [required]="true"
+        [error]="passwordMismatch ? ('auth.register.passwordMismatch' | transloco) : ''"
+      />
+
+      <app-button
+        type="submit"
+        variant="primary"
+        size="lg"
+        [fullWidth]="true"
+        [loading]="loading()"
+        [disabled]="registerForm.invalid"
+      >
+        {{ 'auth.register.title' | transloco }}
+      </app-button>
+    </form>
+
+    <div class="register-footer">
+      <span>{{ 'auth.register.hasAccount' | transloco }}</span>
+      <a routerLink="/auth/login" class="link-primary">
+        {{ 'auth.register.signIn' | transloco }}
+      </a>
+    </div>
+  </div>
+</div>

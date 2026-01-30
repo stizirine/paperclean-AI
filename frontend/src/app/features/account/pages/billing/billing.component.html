@@ -1,0 +1,78 @@
+<div class="billing-container">
+  <h1 class="billing-title">{{ 'account.billing.title' | transloco }}</h1>
+
+  @if (error()) {
+    <app-alert type="error" [title]="'common.error' | transloco" [dismissible]="true">
+      {{ error() | transloco }}
+    </app-alert>
+  }
+  @if (success()) {
+    <app-alert type="success" [title]="'common.success' | transloco" [dismissible]="true">
+      {{ success() | transloco }}
+    </app-alert>
+  }
+
+  @if (subscription()) {
+    <app-card variant="elevated" [title]="'account.billing.plan' | transloco">
+      <div class="current-plan">
+        <div class="plan-info">
+          <span class="plan-name">{{ getPlanLabelKey(subscription()!.planType) | transloco }}</span>
+          <span class="plan-quota">
+            {{ 'account.billing.wordsPerMonth' | transloco:{ count: (subscription()!.monthlyWordQuota | number) } }}
+          </span>
+        </div>
+        @if (subscription()!.planType !== PlanType.Premium) {
+          <app-button
+            variant="primary"
+            [loading]="loadingPlan() === PlanType.Premium"
+            (click)="updateSubscription(PlanType.Premium)"
+          >
+            {{ 'account.billing.upgrade' | transloco }}
+          </app-button>
+        }
+        <app-button variant="secondary" (click)="manageSubscription()">
+          {{ 'account.billing.manage' | transloco }}
+        </app-button>
+      </div>
+    </app-card>
+  }
+
+  <div class="plans-grid">
+    @for (plan of plans(); track plan.type) {
+      <app-card
+        variant="outlined"
+        [class.featured]="plan.type === PlanType.Pro"
+        [class.current]="subscription()?.planType === plan.type"
+      >
+        <div class="plan-card">
+          <h3 class="plan-title">{{ plan.labelKey | transloco }}</h3>
+          <div class="plan-price">
+            <span class="price-amount">{{ plan.price | currency:'EUR':'symbol':'1.0-0' }}</span>
+            <span class="price-period">{{ 'account.billing.monthly' | transloco }}</span>
+          </div>
+          <ul class="plan-features">
+            @for (feature of plan.featureKeys; track feature) {
+              <li class="feature-item">{{ feature | transloco:{ count: plan.quota } }}</li>
+            }
+          </ul>
+          @if (subscription()?.planType !== plan.type) {
+            <app-button
+              variant="primary"
+              size="lg"
+              [fullWidth]="true"
+              [loading]="loadingPlan() === plan.type"
+              [disabled]="plan.type === PlanType.Free && subscription()?.planType === PlanType.Free"
+              (click)="updateSubscription(plan.type)"
+            >
+              {{ plan.type === PlanType.Free ? ('account.billing.currentPlan' | transloco) : ('account.billing.choosePlan' | transloco) }}
+            </app-button>
+          } @else {
+            <app-button variant="secondary" size="lg" [fullWidth]="true" [disabled]="true">
+              {{ 'account.billing.currentPlan' | transloco }}
+            </app-button>
+          }
+        </div>
+      </app-card>
+    }
+  </div>
+</div>

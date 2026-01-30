@@ -1,0 +1,55 @@
+<div class="usage-container">
+  <h1 class="usage-title">{{ 'account.usage.title' | transloco }}</h1>
+
+  @if (subscription()) {
+    <app-card variant="elevated" [title]="'account.usage.thisMonth' | transloco">
+      <div class="usage-stats">
+        <div class="stat-item">
+          <span class="stat-label">{{ 'account.usage.wordsUsed' | transloco }}</span>
+          <span class="stat-value">{{ subscription()!.wordsUsedCurrentMonth | number }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">{{ 'account.usage.monthlyQuota' | transloco }}</span>
+          <span class="stat-value">{{ subscription()!.monthlyWordQuota | number }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">{{ 'account.usage.remaining' | transloco }}</span>
+          <span class="stat-value">
+            {{ subscription()!.monthlyWordQuota - subscription()!.wordsUsedCurrentMonth | number }}
+          </span>
+        </div>
+      </div>
+      <div class="usage-progress">
+        <div class="progress-bar">
+          <div
+            class="progress-fill"
+            [style.width.%]="
+              (subscription()!.wordsUsedCurrentMonth / subscription()!.monthlyWordQuota) * 100
+            "
+          ></div>
+        </div>
+      </div>
+    </app-card>
+  }
+
+  @if (stats()) {
+    <app-card variant="elevated" [title]="'account.usage.total' | transloco">
+      <div class="total-stats">
+        <div class="total-stat">
+          <span class="total-label">{{ 'account.usage.totalHumanizations' | transloco }}</span>
+          <span class="total-value">{{ stats()!.total_conversions | number }}</span>
+        </div>
+        <div class="total-stat">
+          <span class="total-label">{{ 'account.usage.totalWordsHumanized' | transloco }}</span>
+          <span class="total-value">{{ stats()!.total_words | number }}</span>
+        </div>
+        <div class="total-stat">
+          <span class="total-label">{{ 'account.usage.averageTime' | transloco }}</span>
+          <span class="total-value">
+            {{ formatAverageTime(stats()!.average_processing_time_ms) }}
+          </span>
+        </div>
+      </div>
+    </app-card>
+  }
+</div>

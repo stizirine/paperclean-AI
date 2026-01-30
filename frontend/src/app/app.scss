@@ -1,0 +1,22 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-layout {
+  display: flex;
+  flex: 1;
+  margin-top: 64px; // Header height
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  margin-left: 0;
+  transition: margin-left 0.3s ease;
+
+  @media (min-width: 1024px) {
+    margin-left: 280px; // Sidebar width
+  }
+}
